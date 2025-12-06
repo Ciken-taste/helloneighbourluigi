@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3 uid="uid://cleue71nmdsc3"]
+
+[ext_resource type="Script" path="res://scripts/my_horror.gd" id="1_60fvl"]
+[ext_resource type="Texture2D" uid="uid://c3owlj4jtbj5w" path="res://sprites/myhorror.png" id="2_y2bgu"]
+[ext_resource type="AudioStream" uid="uid://cn5cv5qiyyplc" path="res://audio/myhorrorcalm.mp3" id="3_oxf5r"]
+[ext_resource type="AudioStream" uid="uid://dymbduox1257c" path="res://audio/Hello Neighbor Chase Music.mp3" id="4_j75j7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_68kgg"]
+size = Vector2(127, 359)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y4jap"]
+radius = 2650.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjlpw"]
+size = Vector2(349, 665)
+
+[node name="MyHorror" type="CharacterBody2D"]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_60fvl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-34, 0)
+texture = ExtResource("2_y2bgu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_68kgg")
+
+[node name="SightArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SightArea"]
+shape = SubResource("CircleShape2D_y4jap")
+
+[node name="KillArea" type="Area2D" parent="." groups=["MyHorror"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillArea"]
+position = Vector2(-0.5, 3.5)
+shape = SubResource("RectangleShape2D_tjlpw")
+
+[node name="MyHorrorAudio" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_oxf5r")
+volume_db = -6.685
+autoplay = true
+
+[node name="ChaseMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_j75j7")
+volume_db = -7.708
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 25.0
+autostart = true
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+collision_mask = 2
+
+[connection signal="area_entered" from="SightArea" to="." method="_on_sight_area_area_entered"]
+[connection signal="area_exited" from="SightArea" to="." method="_on_sight_area_area_exited"]
+[connection signal="finished" from="MyHorrorAudio" to="." method="_on_my_horror_audio_finished"]
+[connection signal="finished" from="ChaseMusic" to="." method="_on_chase_music_finished"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq27qysdfyn0w"]
+
+[ext_resource type="AudioStream" uid="uid://cakn6k1nh476l" path="res://audio/doorattack.mp3" id="1_hldph"]
+[ext_resource type="Script" path="res://scripts/door_shatter_audio.gd" id="2_jylh8"]
+
+[node name="DoorShatterAudio" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_hldph")
+script = ExtResource("2_jylh8")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

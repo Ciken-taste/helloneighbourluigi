@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccqqifxpgbsjp"]
+
+[ext_resource type="Script" path="res://scenes/win.gd" id="1_gkyyk"]
+[ext_resource type="Texture2D" uid="uid://c3owlj4jtbj5w" path="res://sprites/myhorror.png" id="2_ny6ga"]
+[ext_resource type="AudioStream" uid="uid://dwrr10jhc4jp4" path="res://audio/myhorrorkill.mp3" id="3_a1bc6"]
+[ext_resource type="PackedScene" uid="uid://d2datfwtqrayv" path="res://scenes/shaker.tscn" id="4_gsj1i"]
+
+[node name="Win" type="Node2D"]
+script = ExtResource("1_gkyyk")
+
+[node name="Myhorror" type="Sprite2D" parent="."]
+position = Vector2(543, 333)
+texture = ExtResource("2_ny6ga")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_a1bc6")
+autoplay = true
+
+[node name="Shaker" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(206, 140)
+
+[node name="Shaker2" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(240, 257)
+
+[node name="Shaker3" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(929, 93)
+
+[node name="Shaker4" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(963, 210)
+
+[node name="Shaker5" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(226, 380)
+
+[node name="Shaker6" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(260, 497)
+
+[node name="Shaker7" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(949, 333)
+
+[node name="Shaker8" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(983, 450)
+
+[node name="Shaker9" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(216, 199)
+
+[node name="Shaker10" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(250, 316)
+
+[node name="Shaker11" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(939, 152)
+
+[node name="Shaker12" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(973, 269)
+
+[node name="Shaker13" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(236, 439)
+
+[node name="Shaker14" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(270, 556)
+
+[node name="Shaker15" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(959, 392)
+
+[node name="Shaker16" parent="." instance=ExtResource("4_gsj1i")]
+position = Vector2(993, 509)
+
+[connection signal="finished" from="AudioStreamPlayer2D" to="." method="_on_audio_stream_player_2d_finished"]

@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6kwi4lw2vkqq"]
+
+[ext_resource type="Script" path="res://red_room.gd" id="1_p3be6"]
+[ext_resource type="Texture2D" uid="uid://xxfyj8n1i0fw" path="res://sprites/door.png" id="2_mn2o3"]
+[ext_resource type="AudioStream" uid="uid://cakn6k1nh476l" path="res://audio/doorattack.mp3" id="3_sfu3n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a5q6x"]
+radius = 56.2345
+
+[node name="RedRoom" type="Node2D"]
+script = ExtResource("1_p3be6")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Door" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(0, 1)
+texture = ExtResource("2_mn2o3")
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(1, 0, 0, 1)
+offset_left = -130.0
+offset_top = 25.0
+offset_right = 142.0
+offset_bottom = 48.0
+text = "	FIND ALL THE BENNIES TO UNLOCK"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2, 12)
+scale = Vector2(1.96, 1.12717)
+shape = SubResource("CircleShape2D_a5q6x")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_sfu3n")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

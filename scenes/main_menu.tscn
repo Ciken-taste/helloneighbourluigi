@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://tdrf0b7ufidf"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_ycmap"]
+[ext_resource type="Texture2D" uid="uid://b3jrt75exbenw" path="res://WHATT.png" id="2_gkudq"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_ycmap")
+
+[node name="Whatt" type="Sprite2D" parent="."]
+position = Vector2(545, 338)
+scale = Vector2(0.345496, 0.282648)
+texture = ExtResource("2_gkudq")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

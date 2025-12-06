@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://dcteljirrm3b"]
+
+[ext_resource type="AudioStream" uid="uid://ky0ljkxvlt8d" path="res://audio/eating_pills.mp3" id="1_mb751"]
+[ext_resource type="Script" path="res://benniesaudio.gd" id="2_k1pqd"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_mb751")
+volume_db = 2.0
+autoplay = true
+script = ExtResource("2_k1pqd")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

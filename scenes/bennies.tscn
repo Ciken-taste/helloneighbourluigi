@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://defhhsisudasv"]
+
+[ext_resource type="Script" path="res://scenes/bennies.gd" id="1_52mxr"]
+[ext_resource type="Texture2D" uid="uid://crnkb6rg3qx8m" path="res://sprites/000235091.png" id="1_x08cr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2vym6"]
+radius = 40.0125
+
+[node name="Bennies" type="Node2D"]
+script = ExtResource("1_52mxr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.02, 0.022)
+texture = ExtResource("1_x08cr")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_2vym6")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

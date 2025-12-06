@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://da3irtmwwnllb"]
+
+[ext_resource type="Texture2D" uid="uid://040uu5ll1ee1" path="res://sprites/bricks.png" id="1_xogpm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tble"]
+size = Vector2(278, 20)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_3kvrm"]
+polygon = PackedVector2Array(-149, -5.68182, -150, 6.06061, 140, 5.68182, 141, -6.06061)
+
+[node name="wall" type="StaticBody2D"]
+scale = Vector2(1, 2.64)
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7tble")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.250003, 7)
+scale = Vector2(1.27148, 0.757812)
+texture = ExtResource("1_xogpm")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+position = Vector2(3, 0)
+occluder = SubResource("OccluderPolygon2D_3kvrm")

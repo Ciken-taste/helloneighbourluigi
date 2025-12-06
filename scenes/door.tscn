@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://1nhofug6qjhu"]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1_6wmgk"]
+[ext_resource type="Texture2D" uid="uid://xxfyj8n1i0fw" path="res://sprites/door.png" id="2_syvq1"]
+[ext_resource type="AudioStream" uid="uid://clxxgv2t1vvnx" path="res://audio/Door Creaking Sound.mp3" id="3_coste"]
+[ext_resource type="AudioStream" uid="uid://cakn6k1nh476l" path="res://audio/doorattack.mp3" id="4_li8yi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tble"]
+size = Vector2(278, 20)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_3kvrm"]
+polygon = PackedVector2Array(-149, -5.68182, -150, 6.06061, 140, 5.68182, 141, -6.06061)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_014ei"]
+radius = 81.2768
+
+[node name="Door" type="StaticBody2D"]
+scale = Vector2(0.800002, 1)
+collision_layer = 3
+script = ExtResource("1_6wmgk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(139, -1)
+shape = SubResource("RectangleShape2D_7tble")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(139, 5)
+scale = Vector2(1.26201, 0.692447)
+texture = ExtResource("2_syvq1")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+position = Vector2(139, -1)
+occluder = SubResource("OccluderPolygon2D_3kvrm")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(139, -1)
+scale = Vector2(1.96, 1.12717)
+shape = SubResource("CircleShape2D_014ei")
+
+[node name="BeatingTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="DoorOpen" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_coste")
+
+[node name="DoorBeating" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_li8yi")
+
+[node name="AutoClose" type="Timer" parent="."]
+wait_time = 30.0
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="BeatingTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="AutoClose" to="." method="_on_auto_close_timeout"]
